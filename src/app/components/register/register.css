@@ -1,0 +1,86 @@
+/* Fondo y centrado vertical/horizontal */
+body, html {
+  height: 100%;
+  margin: 0;
+}
+
+.background {
+  height: 100vh;
+  display: flex;
+  justify-content: center; /* centra horizontalmente */
+  align-items: center;     /* centra verticalmente */
+  background-size: cover;
+  position: relative;
+}
+
+/* Tarjeta de registro */
+.register-container {
+    width: 600px;
+  max-width: 90%;
+  padding: 20px;
+  background-color: rgba(0,0,0,0.8); /* fondo semi-transparente */
+  border: 5px solid #e63946;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+  color: #fff;
+  text-align: center;
+}
+
+/* Título */
+.register-container h2 {
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+/* Formulario */
+.register-form {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Grupo de inputs */
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.form-group label {
+  font-size: 14px;
+  margin-bottom: 5px;
+  display: block;
+  color: #ddd;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+  font-size: 14px;
+  background-color: #222;
+  color: #fff;
+  transition: border 0.3s, background-color 0.3s;
+}
+
+.form-group input:focus {
+  background-color: #333;
+  border: 1px solid #e63946;
+}
+
+/* Botón */
+.btn-register {
+  padding: 12px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  color: #000;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-register:hover {
+  background-color: #e63946;
+}

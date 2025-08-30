@@ -1,0 +1,73 @@
+.home-container {
+  position: relative;
+  display: flex;
+  justify-content: center; /* centra horizontalmente */
+  align-items: center;     /* centra verticalmente */
+  height: 100vh;           /* ocupa toda la altura de la ventana */
+}
+
+.home-container > img {
+  width: 100%;              /* ajusta según quieras que ocupe */
+  max-width: 2000px;
+  right: 100px;
+  height: auto;
+  display: block;
+    transform: translateX(200px);
+}
+
+.container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 50%;   /* ajusta según el tamaño de la imagen central */
+  max-width: 600px;
+
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+
+.game {
+  text-align: center;
+}
+.png{
+  color: rgb(255, 255, 255);
+}
+.game img {
+  width: 100px;
+  height: auto;
+  border-radius: 30px;
+  border: 3px solid #5a5a5a;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;   /* oculta scroll */
+}
+.game img {
+  transition: transform 0.3s ease; /* suaviza la animación */
+}
+
+.game img:hover {
+  transform: scale(1.2); /* agranda la imagen al 120% */
+}
+.home-container::before {
+  content: "";
+  position: absolute;
+  top: 94px;
+  left: 500px;
+  width: 53%;
+  height: 72%;
+  background: rgba(0, 0, 0, 0.5); /* semitransparente */
+  backdrop-filter: blur(5px);      /* difumina el fondo */
+  z-index: 1;                       /* debajo de los juegos */
+  border-radius: 20px;
+ border: 3px solid #ffffff;
+}
+
+.container {
+  z-index: 2; /* asegura que los juegos queden por encima del overlay */
+}

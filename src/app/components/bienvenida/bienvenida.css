@@ -1,0 +1,61 @@
+/* Contenedor principal: centrado vertical y horizontal */
+.welcome-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  color: #fff;
+  text-align: center;
+}
+
+/* Tarjeta de bienvenida */
+.welcome-card {
+  background-color: rgba(0, 0, 0, 0.8); /* Fondo semi-transparente */
+  border: 3px solid #e63946;           /* Borde rojo */
+  border-radius: 20px;
+  padding: 40px;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+/* Título */
+.welcome-card h1 {
+  font-size: 32px;
+  margin-bottom: 15px;
+  color: #ffffff;
+}
+
+/* Texto */
+.welcome-card p {
+  font-size: 18px;
+  margin-bottom: 25px;
+  color: #ddd;
+}
+
+/* GIF */
+.gif-container {
+  margin-bottom: 30px;
+}
+
+.gif-container img {
+  width: 100%;
+  max-width: 300px;
+  border-radius: 15px;
+}
+
+/* Botón */
+.btn-play {
+  background-color: #e63946;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 25px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-play:hover {
+  background-color: #ff4b5c;
+}

@@ -1,0 +1,14 @@
+<div class="background">
+  <div class="card">
+    @if (this.userData!) 
+    {
+        <img [src]="userData().avatar_url" alt="Avatar" class="user-avatar" />
+        <h1 class="name">{{ userData().name }}</h1>
+        <p class="info">Followers: {{ userData().followers }} Following: {{ userData().following }}</p>
+        <p class="info">ID: {{ userData().id }}</p>
+        <p class="info">Location: {{ userData().location }}</p>
+        <p class="info">Repositorios: {{ userData().public_repos}}</p>
+        <p class="info">Bio: {{ userData().bio }}</p>
+    }
+  </div>
+</div>
