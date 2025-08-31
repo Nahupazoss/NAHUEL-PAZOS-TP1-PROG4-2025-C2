@@ -22,7 +22,7 @@
   margin-bottom: 10px;
 }
 .logo-text {
-  color: #e63946; /* rojo */
+  color: #ff0015; /* rojo */
   font-size: 1.4rem;
   font-weight: bold;
   text-transform: uppercase;
@@ -42,7 +42,7 @@
 
 /* Hover animado */
 .sidebar .nav-link:hover {
-  background-color: #e63946; /* rojo */
+  background-color: #ff0015; /* rojo */
   color: white;
   padding-left: 30px;
 }
@@ -56,10 +56,10 @@
 
 /* Logout con estilo */
 .sidebar .logout {
-  color: #e63946;
+  color: #ff0015;
   padding: 12px 20px;
 }
 .sidebar .logout:hover {
-  background-color: #e63946;
+  background-color: #ff0015;
   color: #fff;
 }

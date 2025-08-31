@@ -11,12 +11,14 @@
 /* Tarjeta de bienvenida */
 .welcome-card {
   background-color: rgba(0, 0, 0, 0.8); /* Fondo semi-transparente */
-  border: 3px solid #e63946;           /* Borde rojo */
+  border: 3px solid #ff0015;           /* Borde rojo */
   border-radius: 20px;
   padding: 40px;
   max-width: 500px;
   width: 90%;
   box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+       opacity: 0;
+  animation: fadeInScale 0.8s ease-out forwards;
 }
 
 /* Título */
@@ -46,8 +48,8 @@
 
 /* Botón */
 .btn-play {
-  background-color: #e63946;
-  color: #fff;
+  background-color: #ffffff;
+  color: #000000;
   border: none;
   border-radius: 8px;
   padding: 12px 25px;
@@ -57,5 +59,15 @@
 }
 
 .btn-play:hover {
-  background-color: #ff4b5c;
+  background-color: #ff0015;
+}
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
 }
