@@ -1,38 +1,121 @@
 <div class="background">
   <div class="register-container">
     <h2>Register</h2>
-    <form class="register-form">
+    <form [formGroup]="formRegisterGroup" (ngSubmit)="onSubmit()" class="register-form">
+
       <div class="form-group">
-        <label for="email">Correo electrónico</label>
-        <input type="email" id="email" placeholder="ejemplo@correo.com" required />
+        <label for="correo">Correo electrónico</label>
+        <input type="correo" id="correo" formControlName="correo" placeholder="ejemplo@correo.com"  />
+        @if (formRegisterGroup.controls.correo.errors !== null) 
+        {
+          @if (formRegisterGroup.controls.correo.errors['required'] && formRegisterGroup.controls.correo.touched) 
+          {
+            <small class = 'error'>El correo es requerido</small>
+          }
+          @if (formRegisterGroup.controls.correo.errors['minlength']) 
+          {
+            <small class = 'error'>El largo minimo es de {{formRegisterGroup.controls.correo.errors['minlength'].requiredLength}} caracteres</small>
+          }
+        }
       </div>
 
       <div class="form-group">
-        <label for="name">Nombre</label>
-        <input type="text" id="name" placeholder="Ingrese su nombre" required />
+        <label for="nombre">Nombre</label>
+        <input type="text" id="nombre" formControlName="nombre" placeholder="Ingrese su nombre"  />
+        @if(formRegisterGroup.controls.nombre.errors !== null)
+        {
+          @if (formRegisterGroup.controls.nombre.errors['required'] && formRegisterGroup.controls.nombre.touched) 
+          {
+            <small class = 'error'>El nombre es requerido</small>
+          }
+          @if (formRegisterGroup.controls.nombre.errors['minlength']) 
+          {
+            <small class = 'error'>El largo minimo es de {{formRegisterGroup.controls.nombre.errors['minlength'].requiredLength}} caracteres</small>
+          }
+          @if (formRegisterGroup.controls.nombre.errors['maxlength']) 
+          {
+            <small class = 'error'>El largo maximo es de {{formRegisterGroup.controls.nombre.errors['maxlength'].requiredLength}} caracteres</small>
+          }
+        }
       </div>
 
       <div class="form-group">
-        <label for="lastname">Apellido</label>
-        <input type="text" id="lastname" placeholder="Ingrese su apellido" required />
+        <label for="apellido">Apellido</label>
+        <input type="text" id="apellido" formControlName="apellido" placeholder="Ingrese su apellido"  />
+        @if(formRegisterGroup.controls.apellido.errors !== null)
+        {
+          @if (formRegisterGroup.controls.apellido.errors['required'] && formRegisterGroup.controls.apellido.touched) 
+          {
+            <small class = 'error'>El apellido es requerido</small>
+          }
+          @if (formRegisterGroup.controls.apellido.errors['minlength']) 
+          {
+            <small class = 'error'>El largo minimo es de {{formRegisterGroup.controls.apellido.errors['minlength'].requiredLength}} caracteres</small>
+          }
+          @if (formRegisterGroup.controls.apellido.errors['maxlength']) 
+          {
+            <small class = 'error'>El largo maximo es de {{formRegisterGroup.controls.apellido.errors['maxlength'].requiredLength}} caracteres</small>
+          }          
+        }
       </div>
       
       <div class="form-group">
         <label for="edad">Edad</label>
-        <input type="text" id="edad" placeholder="Ingrese su edad" required />
+        <input type="text" id="edad" formControlName="edad" placeholder="Ingrese su edad"  />
+        @if(formRegisterGroup.controls.edad.errors !== null)
+        {
+          @if (formRegisterGroup.controls.edad.errors['required'] && formRegisterGroup.controls.edad.touched) 
+          {
+            <small class = 'error'>La edad es requerida</small>
+          }
+          @if (formRegisterGroup.controls.edad.errors['minlength']) 
+          {
+            <small class = 'error'>El largo minimo es de {{formRegisterGroup.controls.edad.errors['minlength'].requiredLength}} caracteres</small>
+          }
+          @if (formRegisterGroup.controls.edad.errors['maxlength']) 
+          {
+            <small class = 'error'>El largo maximo es de {{formRegisterGroup.controls.edad.errors['maxlength'].requiredLength}} caracteres</small>
+          }  
+        }        
       </div>
 
       <div class="form-group">
         <label for="password">Contraseña</label>
-        <input type="password" id="password" placeholder="Ingrese su contraseña" required />
+        <input type="password" id="password" formControlName="password" placeholder="Ingrese su contraseña"  />
+        @if(formRegisterGroup.controls.password.errors !== null)
+        {
+          @if (formRegisterGroup.controls.password.errors['required'] && formRegisterGroup.controls.password.touched) 
+          {
+            <small class = 'error'>La password es requerida</small>
+          }
+          @if (formRegisterGroup.controls.password.errors['minlength']) 
+          {
+            <small class = 'error'>El largo minimo es de {{formRegisterGroup.controls.password.errors['minlength'].requiredLength}} caracteres</small>
+          }
+        }  
       </div>
 
-     <div class="form-group">
+      <div class="form-group">
         <label for="passwordrepet">Repetir Contraseña</label>
-        <input type="passwordrepet" id="passwordrepet" placeholder="Repita su contraseña" required />
+        <input type="passwordrepet" id="passwordrepet" formControlName="passwordrepet" placeholder="Repita su contraseña"  />
+        @if(formRegisterGroup.controls.passwordrepet.errors !== null)
+        {
+          @if (formRegisterGroup.controls.passwordrepet.errors['required'] && formRegisterGroup.controls.passwordrepet.touched) 
+          {
+            <small class = 'error'>La passwordrepet es requerida</small>
+          }
+          @if (formRegisterGroup.controls.passwordrepet.errors['minlength']) 
+          {
+            <small class = 'error'>El largo minimo es de {{formRegisterGroup.controls.passwordrepet.errors['minlength'].requiredLength}} caracteres</small>
+          }
+          @if (formRegisterGroup.controls.password.value !== formRegisterGroup.controls.passwordrepet.value) 
+          {
+            <small class = 'error'> Las password deben coincidir </small>
+          }
+        }
       </div>
 
-      <button type="submit" class="btn-register">Registrarse</button>
+      <button type="submit" class="btn-register" [disabled]="!this.formRegisterGroup.valid">Registrarse</button>
     </form>
   </div>
 </div>
