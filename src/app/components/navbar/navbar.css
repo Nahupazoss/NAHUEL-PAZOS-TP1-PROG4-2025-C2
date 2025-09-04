@@ -2,7 +2,7 @@
 .sidebar {
   width: 240px;
   height: 100vh;
-  background-color: #111; /* negro gamer */
+  background-color: #111; 
   color: white;
   position: fixed;
   top: 0;
@@ -58,6 +58,7 @@
 .sidebar .logout {
   color: #ff0015;
   padding: 12px 20px;
+   cursor: pointer;
 }
 .sidebar .logout:hover {
   background-color: #ff0015;

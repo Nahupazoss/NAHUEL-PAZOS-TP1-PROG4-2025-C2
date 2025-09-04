@@ -1,21 +1,42 @@
 <div class="background">
   <div class="register-container">
     <h2>Login</h2>
-    <form class="register-form">
+    <form [formGroup]="formLoginGroup" (ngSubmit)="onSubmit()" class="register-form">
+
       <div class="form-group">
-        <label for="email">Correo electrónico</label>
-        <input type="email" id="email" placeholder="ejemplo@correo.com" required />
+        <label for="correo">Correo electrónico</label>
+        <input type="correo" id="correo" formControlName="correo" placeholder="ejemplo@correo.com"  />
+        @if (formLoginGroup.controls.correo.errors !== null) 
+        {
+          @if (formLoginGroup.controls.correo.errors['required'] && formLoginGroup.controls.correo.touched) 
+          {
+            <small class = 'error'>El correo es requerido</small>
+          }
+          @if (formLoginGroup.controls.correo.errors['minlength']) 
+          {
+            <small class = 'error'>El largo minimo es de {{formLoginGroup.controls.correo.errors['minlength'].requiredLength}} caracteres</small>
+          }
+        }
       </div>
+
 
       <div class="form-group">
         <label for="password">Contraseña</label>
-        <input type="password" id="password" placeholder="Ingrese su contraseña" required />
+        <input type="password" id="password" formControlName="password" placeholder="Ingrese su contraseña"  />
+        @if(formLoginGroup.controls.password.errors !== null)
+        {
+          @if (formLoginGroup.controls.password.errors['required'] && formLoginGroup.controls.password.touched) 
+          {
+            <small class = 'error'>La password es requerida</small>
+          }
+          @if (formLoginGroup.controls.password.errors['minlength']) 
+          {
+            <small class = 'error'>El largo minimo es de {{formLoginGroup.controls.password.errors['minlength'].requiredLength}} caracteres</small>
+          }
+        }  
       </div>
 
-      <button type="submit" class="btn-register">Iniciar sesion</button>
-      <br/>
-      <button type="submit" class="btn-register">Iniciar rapido</button>
+      <button type="submit" class="btn-register" [disabled]="!this.formLoginGroup.valid" (click)="iniciarSesion()">Login</button>
     </form>
   </div>
 </div>
-

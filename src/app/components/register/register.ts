@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-register',
@@ -9,13 +10,16 @@ import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, Validatio
 })
 export class Register 
 {
+  protected authService = inject(Auth);
+  
+
   formRegisterGroup = new FormGroup({
     correo : new FormControl('',[Validators.required,Validators.email,Validators.minLength(3)]),
     nombre : new FormControl('',[Validators.required,Validators.minLength(3),Validators.maxLength(10)]),
     apellido : new FormControl('',[Validators.required,Validators.minLength(3),Validators.maxLength(10)]),
     edad : new FormControl('',[Validators.required,Validators.minLength(2),Validators.maxLength(3)]),
-    password : new FormControl('',[Validators.required,Validators.minLength(3)]),
-    passwordrepet : new FormControl('',[Validators.required,Validators.minLength(3),this.validarPassword]),
+    password : new FormControl('',[Validators.required,Validators.minLength(6)]),
+    passwordrepet : new FormControl('',[Validators.required,Validators.minLength(6),this.validarPassword]),
   });
 
   onSubmit() 
@@ -58,6 +62,26 @@ export class Register
       console.log(formControlStatus);
     });
   }
+
+  crearCuenta() 
+  {
+  if (this.formRegisterGroup.valid) 
+  {
+    const { correo, nombre, apellido, edad, password } = this.formRegisterGroup.value;
+    
+    this.authService.crearCuenta(
+      correo!,
+      nombre!,
+      apellido!,
+      Number(edad!), 
+      password!
+    );
+  } 
+  else 
+  {
+    console.log('Formulario inválido');
+  }
+}
 
 
   

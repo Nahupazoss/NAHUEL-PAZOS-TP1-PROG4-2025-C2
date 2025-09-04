@@ -1,0 +1,83 @@
+body, html {
+  height: 100%;
+  margin: 0;
+}
+
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.background {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-size: cover;
+  position: relative;
+  padding: 20px;
+}
+
+.background::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  backdrop-filter: blur(8px);
+  z-index: 0;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: repeat(2, auto);
+  gap: 40px;
+  z-index: 1;
+}
+
+.card {
+  position: relative;
+  background-color: rgba(0, 0, 0, 0.7);
+  border: 3px solid #ff0015;
+  border-radius: 15px;
+  padding: 30px;
+  text-align: center;
+  max-width: 300px;
+  color: white;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
+}
+
+.user-avatar {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: 2px solid #ff0015;
+  margin: 0 auto 20px auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.name {
+  margin-bottom: 15px;
+  font-size: 24px;
+  opacity: 0;
+  animation: fadeInScale 0.8s ease-out forwards;
+}
+
+.info {
+  margin: 5px 0;
+  font-size: 16px;
+  opacity: 0;
+  animation: fadeInScale 0.8s ease-out forwards;
+}
