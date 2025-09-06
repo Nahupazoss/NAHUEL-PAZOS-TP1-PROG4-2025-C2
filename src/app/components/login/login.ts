@@ -37,7 +37,7 @@ export class Login
         return;
       }
 
-      this.toastScv.success('Login correcto!')
+      this.toastScv.success('Bienvenid@!',correo);
       this.formLoginGroup.reset();  
       this.router.navigate(['/home']);
     } 
@@ -45,8 +45,25 @@ export class Login
     {
       console.log('Formulario incompleto');
     }
-  
-   
+  }
+
+  async loginRapido1()
+  {
+    const { data, error } = await this.authService.iniciarSesion('luz@gmail.com', '123123');
+
+    this.toastScv.success('Bienvenid@!','luz@gmail.com');
+    this.formLoginGroup.reset();  
+    this.router.navigate(['/home']);
+
+  }
+  async loginRapido2()
+  {
+    const { data, error } = await this.authService.iniciarSesion('nahuel@gmail.com', '123123');
+
+    this.toastScv.success('Bienvenid@!','nahuel@gmail.com');
+    this.formLoginGroup.reset();  
+    this.router.navigate(['/home']);
+
   }
 
   onSubmit() 

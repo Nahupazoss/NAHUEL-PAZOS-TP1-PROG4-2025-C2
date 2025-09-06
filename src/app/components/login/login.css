@@ -24,7 +24,7 @@ body, html {
 }
 
 /* Tarjeta de registro */
-.register-container {
+.login-container {
     width: 600px;
   max-width: 90%;
   padding: 50px;
@@ -39,13 +39,13 @@ body, html {
 }
 
 /* Título */
-.register-container h2 {
+.login-container h2 {
   margin-bottom: 20px;
   color: #ffffff;
 }
 
 /* Formulario */
-.register-form {
+.login-form {
   display: flex;
   flex-direction: column;
 }
@@ -81,7 +81,7 @@ body, html {
 }
 
 /* Botón */
-.btn-register {
+.btn-login {
   padding: 12px;
   background-color: #ffffff;
   border: none;
@@ -93,7 +93,7 @@ body, html {
   transition: background-color 0.3s ease;
 }
 
-.btn-register:hover {
+.btn-login:hover {
   background-color: #ff0015;
 }
 
