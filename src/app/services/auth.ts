@@ -47,19 +47,22 @@ export class Auth
     if(respuesta.error)
     {
       this.toastScv.error('¡Error!');
-      console.log(respuesta.error)
-      return;
+      console.error(respuesta.error);
+      return { data: null, error: respuesta.error };
     }
     else
     {
       this.toastScv.success('¡Registro correcto!')
-      console.log(respuesta.data);
+      return { data: respuesta.data, error: null };
     }
   }
 
   async iniciarSesion(correo : string,password : string)
   { 
-    this.supabase.auth.signInWithPassword({email: correo , password : password });
+    return await this.supabase.auth.signInWithPassword({
+      email: correo,
+      password: password,
+    });
   }
 
   logout()

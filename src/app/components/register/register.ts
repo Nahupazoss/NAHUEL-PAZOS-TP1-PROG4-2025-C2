@@ -1,6 +1,8 @@
 import { Component, inject } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, ReactiveFormsModule, ValidationErrors, Validators } from '@angular/forms';
 import { Auth } from '../../services/auth';
+import { Router } from '@angular/router';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-register',
@@ -11,7 +13,8 @@ import { Auth } from '../../services/auth';
 export class Register 
 {
   protected authService = inject(Auth);
-  
+  protected router = inject(Router);
+  protected toast = inject(ToastrService)
 
   formRegisterGroup = new FormGroup({
     correo : new FormControl('',[Validators.required,Validators.email,Validators.minLength(3)]),
@@ -63,25 +66,37 @@ export class Register
     });
   }
 
-  crearCuenta() 
+  async crearCuenta() 
   {
-  if (this.formRegisterGroup.valid) 
-  {
+    if (!this.formRegisterGroup.valid) 
+    {
+      this.toast.error('Formulario inválido');
+      return;
+    }
+
     const { correo, nombre, apellido, edad, password } = this.formRegisterGroup.value;
-    
-    this.authService.crearCuenta(
+
+    const { data, error } = await this.authService.crearCuenta(
       correo!,
       nombre!,
       apellido!,
-      Number(edad!), 
+      Number(edad!),
       password!
     );
-  } 
-  else 
-  {
-    console.log('Formulario inválido');
+
+    if (error) 
+    {
+      console.error("Error en registro:", error.message);
+      this.toast.error(error.message);
+      return;
+    }
+
+    console.log("Registro OK");
+
+    this.formRegisterGroup.reset(); 
+    this.router.navigate(['/home']); 
   }
-}
+  
 
 
   

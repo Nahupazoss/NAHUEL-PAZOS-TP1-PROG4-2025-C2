@@ -3,6 +3,7 @@ import { Auth } from '../../services/auth';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router, RouterLink, RouterOutlet } from '@angular/router';
 import { CommonModule } from '@angular/common';
+import { ToastrService } from 'ngx-toastr';
 
 @Component({
   selector: 'app-login',
@@ -14,27 +15,37 @@ export class Login
 {
   protected authService = inject(Auth);
   protected router = inject(Router);
+  protected toastScv = inject(ToastrService);
 
   formLoginGroup = new FormGroup({
     correo : new FormControl('',[Validators.required,Validators.email,Validators.minLength(3)]),
     password : new FormControl('',[Validators.required,Validators.minLength(6)]),
   });
 
-  iniciarSesion()
+  async iniciarSesion()
   {
     const { correo, password } = this.formLoginGroup.value;
 
-    if(correo && password)
+    if (correo && password) 
     {
-      this.authService.iniciarSesion(correo,password);
+      const { data, error } = await this.authService.iniciarSesion(correo, password);
 
+      if (error) 
+      {
+        this.toastScv.error('Login incorrecto!')
+        console.error("Error en login:", error.message);
+        return;
+      }
+
+      this.toastScv.success('Login correcto!')
+      this.formLoginGroup.reset();  
       this.router.navigate(['/home']);
-      console.log(correo , password);
-    }
-    else
+    } 
+    else 
     {
-      console.log('error');
+      console.log('Formulario incompleto');
     }
+  
    
   }
 
