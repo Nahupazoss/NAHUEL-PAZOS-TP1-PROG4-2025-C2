@@ -1,0 +1,35 @@
+<div class="chat-container" [class.minimized]="minimizado">
+  <div class="chat-header">
+    <h3>Chat</h3>
+    <button class="btn-toggle" (click)="toggleChat()">
+      {{ minimizado ? '▲' : '▼' }}
+    </button>
+  </div>
+
+  @if(!minimizado) 
+  {
+    <div class="chat-box">
+      @for (msj of mensajes(); track $index) 
+      {
+        <div class="mensaje">
+            <span class="hora">{{msj.created_at}}:</span>
+            <br>
+            <span class="usuario">{{msj.usuario}}:</span>
+            <br>
+            <span class="texto">{{msj.mensaje}}</span>
+        </div>
+      }
+    </div>
+
+    <div class="input-container">
+      <input 
+        type="text" 
+        [(ngModel)]="msj" 
+        placeholder="Escribe un mensaje..." 
+        class="input-mensaje" 
+        (keyup.enter)="enviarMensaje()"
+      >
+      <button class="btn-enviar" (click)="enviarMensaje()">Enviar</button>
+    </div>
+  }
+</div>

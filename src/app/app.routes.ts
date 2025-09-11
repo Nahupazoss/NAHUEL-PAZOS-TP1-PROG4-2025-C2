@@ -1,4 +1,6 @@
 import { Routes } from '@angular/router';
+import { estaLogueadoGuard } from './guards/esta-logueado-guard';
+import { noEstaLogueadoGuard } from './guards/noesta-logueado-guard';
 
 export const routes: Routes = 
 [
@@ -16,7 +18,7 @@ export const routes: Routes =
     },
     {
         path : 'home',
-        loadComponent : () => import('./components/home/home').then(m => m.Home)
+        loadComponent : () => import('./components/home/home').then(m => m.Home),
     },
     {
         path : 'quiensoy',
