@@ -1,0 +1,35 @@
+<div class="game-container">
+
+  @if (!gameStarted) {
+    <button (click)="iniciarJuego()">Iniciar juego</button>
+  }
+
+  @if (gameStarted) {
+
+    @if (currentCard) {
+      <div>
+        <h2>Carta actual:</h2>
+        <img [src]="currentCard.image" alt="{{currentCard.value}} de {{currentCard.suit}}" />
+        <p>Valor: {{currentCard.value}}</p>
+        <p class="red">Vidas: {{lives}}</p>
+      </div>
+    }
+
+    @if (!result) {
+      <div>
+        <button (click)="guessHigher()">Mayor</button>
+        <button (click)="guessLower()">Menor</button>
+      </div>
+    }
+
+    @if (result) {
+      <div>
+        <h3>{{resultMessage}}</h3>
+        <button (click)="newGame()">Generar nueva partida</button>
+      </div>
+    }
+  }
+</div>
+
+<router-outlet></router-outlet>
+<app-chat></app-chat>

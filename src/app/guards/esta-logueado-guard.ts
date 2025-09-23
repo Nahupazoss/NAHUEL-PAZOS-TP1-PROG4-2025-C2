@@ -6,7 +6,6 @@ export const estaLogueadoGuard: CanActivateFn = (route, state) => {
   const auth = inject(Auth);
   const router = inject(Router);
 
-  return auth.usuarioActual.name ? true : router.parseUrl('/');
+  return auth.usuarioActual() ? true : router.parseUrl('/');
 
-  alert('sufrimiento');
 };

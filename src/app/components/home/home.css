@@ -16,6 +16,19 @@
    
 }
 
+.user-title {
+  position: absolute;
+  top: 125px;                /* distancia desde arriba */
+  left: 59%;                /* lo mueve al centro */
+  transform: translateX(-50%); /* corrige el centrado */
+  color: rgb(63, 63, 63);             /* color blanco */
+  font-size: 1.5rem;        /* tamaño grande */
+  font-weight: bold;
+  text-align: center;
+  z-index: 3;               /* más arriba que todo */
+}
+
+
 @keyframes fadeInScale {
   0% {
     opacity: 0;

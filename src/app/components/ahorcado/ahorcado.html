@@ -1,0 +1,34 @@
+<body>
+<div class="container">
+  <div class="image-container">
+    <img [src]="getImageUrl()" alt="Imagen del ahorcado">
+  </div>
+
+  <div class="word-display">
+    @for (letter of wordToGuess; track $index) 
+    {
+      <p>{{ guessedLetters.includes(letter) ? letter : '_' }}</p>
+    }
+  </div>
+
+  <div class="letter-buttons">
+    @for (letter of alphabet; track letter) 
+    {
+      <button 
+        (click)="guess(letter)" 
+        [disabled]="guessedLetters.includes(letter) || gameOver">
+        {{ letter }}
+      </button>
+    }
+  </div>
+
+  @if (gameOver) 
+  {
+    <p>{{ gameResult }}</p>
+    <button (click)="generateNewWord()">Generar nueva palabra</button>
+  }
+</div>
+</body>
+<app-chat></app-chat>
+<router-outlet></router-outlet>
+

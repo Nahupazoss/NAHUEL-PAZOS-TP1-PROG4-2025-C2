@@ -10,7 +10,8 @@ export const routes: Routes =
     },
     {
         path : 'login',
-        loadComponent : () => import('./components/login/login').then(m => m.Login)
+        loadComponent : () => import('./components/login/login').then(m => m.Login),
+        canActivate : [noEstaLogueadoGuard]
     },
     {
         path : 'bienvenida',
@@ -19,6 +20,7 @@ export const routes: Routes =
     {
         path : 'home',
         loadComponent : () => import('./components/home/home').then(m => m.Home),
+        canActivate : [estaLogueadoGuard],
     },
     {
         path : 'quiensoy',
@@ -26,7 +28,13 @@ export const routes: Routes =
     },
     {
         path : 'comojugar',
-        loadComponent : () => import('./components/comojugar/comojugar').then(m => m.Comojugar)
+        loadComponent : () => import('./components/comojugar/comojugar').then(m => m.Comojugar),
+        canActivate : [estaLogueadoGuard],
+    },
+   {
+        path: 'games',
+        loadChildren: () =>
+        import('./components/games.routes').then(m => m.gameRoutes)
     },
     {
         path: '',
