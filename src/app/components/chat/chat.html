@@ -8,14 +8,12 @@
 
   @if(!minimizado) 
   {
-    <div class="chat-box">
+    <div class="chat-box" #chatBox>
       @for (msj of mensajes(); track $index) 
       {
         <div class="mensaje">
-            <span class="hora">{{msj.created_at}}:</span>
-            <br>
+            <span class="hora">{{msj.created_at | fecha}}:</span>
             <span class="usuario">{{msj.usuario}}:</span>
-            <br>
             <span class="texto">{{msj.mensaje}}</span>
         </div>
       }

@@ -1,1 +1,45 @@
-<p>buscaminas works!</p>
+<div class="container">
+  <div class="board">
+    @for (row of cells; track i; let i = $index) 
+    {
+      <div class="row">
+        @for (cell of row; track j; let j = $index) 
+        {
+          <div class="cell" 
+               [ngClass]="{'revealed': cell.revealed, 'flagged': cell.status === CellStatus.Flagged}" 
+               (click)="cellClicked(i, j)" 
+               (contextmenu)="flagCell(i, j, $event)">
+            
+            @if (cell.revealed && cell.bomb) 
+            {
+              <span>💣</span>
+            }
+            @if (cell.revealed && !cell.bomb) 
+            {
+              <span>{{ calculateAdjacentBombs(i, j) }}</span>
+            }
+          </div>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="score" style="color: white;">Score: {{ score }}</div>
+
+  @if (gameOver || win) 
+  {
+    <div class="message">
+    @if (gameOver) 
+    {
+        <span>Game Over!</span>
+    }
+    @if (win) 
+    {
+        <span>You Win!</span>
+    }
+      <button (click)="resetGame()">New Game</button>
+    </div>
+  }
+</div>
+<app-chat></app-chat>
+

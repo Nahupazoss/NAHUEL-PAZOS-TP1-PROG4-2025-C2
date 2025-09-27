@@ -28,7 +28,7 @@ export class Auth
 
   }
 
-  async crearCuenta(correo : string, name : string, apellido : string, edad : number, password : string )
+  async crearCuenta(correo : string, name : string, apellido : string, edad : number, password : string , score_ahorcado : number, score_preguntados : number , score_mayormenor : number ,score_buscaminas : number)
   {
     const respuesta = await this.supabase.auth.signUp({
       email : correo,
@@ -40,6 +40,10 @@ export class Auth
           name : name,
           apellido : apellido,
           edad : edad,
+          score_ahorcado : score_ahorcado,
+          score_preguntados : score_preguntados,
+          score_mayormenor : score_mayormenor,
+          score_buscaminas : score_buscaminas,
         },
       },
     })

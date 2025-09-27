@@ -31,10 +31,12 @@ export class Register
     {
       console.log(this.formRegisterGroup.value);
       this.formRegisterGroup.reset();
+      this.toast.success("Bienvenid@");
     } 
     else 
     {
       console.log("Formulario inválido");
+      this.toast.error("Formulario inválido");
     }
   }
 
@@ -81,18 +83,24 @@ export class Register
       nombre!,
       apellido!,
       Number(edad!),
-      password!
+      password!,
+      0,
+      0,
+      0,
+      0,
+      
     );
 
     if (error) 
     {
       console.error("Error en registro:", error.message);
-      this.toast.error(error.message);
+      this.toast.error("Error en registro");
       return;
     }
 
     console.log("Registro OK");
-
+    this.toast.success("Bienvenid@");
+    
     this.formRegisterGroup.reset(); 
     this.router.navigate(['/home']); 
   }

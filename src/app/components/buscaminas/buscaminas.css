@@ -1,0 +1,128 @@
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;  
+  align-items: center;      
+  overflow: hidden;        
+  font-family: Arial, sans-serif;
+  background: #111;
+}
+
+.container {
+  background: rgba(0, 0, 0, 0.85); 
+  border: 3px solid red;
+  border-radius: 30px;
+  margin-top: 120px;
+  padding: 30px;
+  max-width: 700px;
+  width: 95%;
+  text-align: center;
+  animation: fadeInScale 0.8s ease forwards;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+
+.board {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 20px 0;
+}
+
+.row {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.cell {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #222;
+  color: white;
+  font-size: 1.2rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.6), 0 2px 6px rgba(255,0,0,0.2);
+}
+
+.cell:hover {
+  transform: scale(1.05);
+  background: #333;
+  box-shadow: 0 0 8px rgba(255,0,0,0.6);
+}
+
+.cell.revealed {
+  background: #444;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.8);
+  cursor: default;
+}
+
+.cell.flagged {
+  background: #660000;
+  box-shadow: 0 0 8px rgba(255,0,0,0.5);
+}
+
+.score {
+  font-size: 1.3rem;
+  font-weight: bold;
+  margin: 10px 0 20px;
+  text-shadow: 0 0 6px red;
+}
+
+.message {
+  margin-top: 20px;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+  animation: fadeInScale 0.6s ease;
+}
+
+
+.container button {
+  padding: 12px 24px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff1e1e, #cc0000);
+  color: white;
+  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
+  transition: all 0.3s ease;
+  margin-top: 15px;
+}
+
+.container button:hover {
+  transform: scale(1.08);
+  background: linear-gradient(135deg, #ff3d3d, #e60000);
+  box-shadow: 0 6px 14px rgba(255, 0, 0, 0.6);
+}
+
+.container button:active {
+  transform: scale(0.95);
+  background: linear-gradient(135deg, #cc0000, #990000);
+}
+
+/* Animación */
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
