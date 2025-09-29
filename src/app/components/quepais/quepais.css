@@ -1,0 +1,127 @@
+html, body {
+  height: 100vh;
+  width: 100vw;          
+  margin: 0;
+  padding: 0;
+  overflow: hidden;       
+  display: flex;
+  justify-content: center;
+  align-items: center;    
+  background: #111;
+}
+
+.game-container 
+{
+  position: relative; 
+  top: 130px;         
+  left: 500px;
+  background: rgba(0, 0, 0, 0.85);
+  border: 3px solid red;
+  border-radius: 25px;
+  padding: 30px 20px;
+  max-width: 650px;
+  width: 95%;
+  text-align: center;
+  animation: fadeInScale 0.8s ease forwards;
+  box-shadow: 0 0 25px rgba(255, 0, 0, 0.6);
+}
+
+.game-container h2 {
+  font-size: 1.8rem;
+  margin-bottom: 20px;
+  color: #ff4444;
+  text-shadow: 0 0 8px rgba(255, 0, 0, 0.7);
+}
+
+.flag-container img {
+  width: 250px;
+  max-width: 90%;
+  border-radius: 12px;
+  border: 2px solid #fff;
+  box-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+  margin-bottom: 25px;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.options button {
+  padding: 12px 18px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff1e1e, #cc0000);
+  color: #fff;
+  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
+  transition: all 0.3s ease;
+}
+
+.options button:hover:not(:disabled) {
+  transform: scale(1.08);
+  background: linear-gradient(135deg, #ff3d3d, #e60000);
+  box-shadow: 0 6px 14px rgba(255, 0, 0, 0.6);
+}
+
+.options button:active {
+  transform: scale(0.95);
+  background: linear-gradient(135deg, #cc0000, #990000);
+}
+
+.options button.correct {
+  background: green;
+  color: #fff;
+}
+
+.options button.wrong {
+  background: darkred;
+  color: #fff;
+}
+
+.action-buttons {
+  margin-top: 15px;
+}
+
+.action-buttons button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  background: #222;
+  color: #fff;
+  transition: transform 0.2s ease, background 0.3s ease;
+  margin: 5px;
+}
+.score {
+  color: #fff;         
+  font-size: 1.2rem;    
+  font-weight: bold;     
+  margin-bottom: 15px;  
+}
+.action-buttons button:hover:not(:disabled) {
+  transform: scale(1.1);
+  background: red;
+}
+
+.action-buttons button:disabled {
+  background: #555;
+  cursor: not-allowed;
+  color: #aaa;
+}
+
+@keyframes fadeInScale {
+  0% {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

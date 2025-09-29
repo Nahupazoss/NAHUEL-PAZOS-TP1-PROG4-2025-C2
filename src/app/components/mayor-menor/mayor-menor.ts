@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, inject, Inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, Inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Mayormenor } from '../../services/mayormenor';
 
@@ -15,6 +15,7 @@ import { RouterOutlet } from '@angular/router';
 export class MayorMenor 
 {
   protected apiService = inject(Mayormenor);
+  protected cd = inject(ChangeDetectorRef);
   deckId: string = "";
   currentCard: any;
   resultMessage: string = "";
@@ -46,6 +47,7 @@ export class MayorMenor
     {
       this.deckId = data.deck_id;
       this.drawCard();
+      
     });
 
   }
@@ -55,6 +57,7 @@ export class MayorMenor
     this.apiService.drawCard(this.deckId).subscribe(data => 
     {
       this.currentCard = data.cards[0];
+      this.cd.detectChanges();
     });
   }
 
@@ -69,7 +72,7 @@ export class MayorMenor
         this.score++;
         this.winStreak++;
 
-        if (this.winStreak >= 5) 
+        if (this.winStreak >= 4) 
         {
           this.result = true;
           this.resultMessage = '¡Felicidades! ¡Ganaste!';

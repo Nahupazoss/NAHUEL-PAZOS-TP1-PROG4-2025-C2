@@ -23,7 +23,7 @@
       </div>
     }
   </div>
-
+  
   <div class="score" style="color: white;">Score: {{ score }}</div>
 
   @if (gameOver || win) 
@@ -31,13 +31,13 @@
     <div class="message">
     @if (gameOver) 
     {
-        <span>Game Over!</span>
+        <span >Game Over!</span>
     }
     @if (win) 
     {
-        <span>You Win!</span>
+        <span>Ganaste!</span>
     }
-      <button (click)="resetGame()">New Game</button>
+      <button (click)="resetGame()">Nueva Partida</button>
     </div>
   }
 </div>

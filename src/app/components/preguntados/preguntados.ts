@@ -1,8 +1,10 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Preguntadossvc } from '../../services/preguntadossvc';
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Chat } from "../chat/chat";
+import { Traductor } from '../../services/traductor';
+
 
 @Component({
   selector: 'app-preguntados',
@@ -12,7 +14,7 @@ import { Chat } from "../chat/chat";
 })
 export class Preguntados 
 {
-   questions: any[] = [];
+  questions: any[] = [];
   currentQuestionIndex: number = 0;
   isAnswered: boolean = false;
   selectedAnswer: string | null = null;
@@ -20,8 +22,10 @@ export class Preguntados
   correctAnswers: number = 0;
   gameStatus: 'playing' | 'won' | 'lost' = 'playing';
   allAnswers: string[][] = [];
+  protected traductorsvc = inject(Traductor);
+  
 
-  constructor(private preguntadosService: Preguntadossvc) 
+  constructor(private preguntadosService: Preguntadossvc ,) 
   {
 
   }
@@ -31,20 +35,42 @@ export class Preguntados
     this.loadQuestions();
   }
 
-  loadQuestions(): void 
-  {
-    this.preguntadosService.getQuestions().subscribe(
-      data => {
-        this.questions = data.results;
-        this.questions.forEach(question => {
-          this.allAnswers.push(this.getAllAnswers(question));
-        });
-      },
-      error => {
-        console.error('Error fetching trivia questions', error);
+ async loadQuestions(): Promise<void> {
+  this.preguntadosService.getQuestions().subscribe(
+    async data => {
+      this.questions = [];
+      this.allAnswers = [];
+
+      for (const q of data.results) 
+      {
+        const questionText = await this.traductorsvc.traducir(q.question);
+
+        const correctAnswer = await this.traductorsvc.traducir(q.correct_answer);
+        const incorrectAnswers: string[] = [];
+
+        for (const inc of q.incorrect_answers) 
+        {
+          incorrectAnswers.push(await this.traductorsvc.traducir(inc));
+        }
+
+        const translatedQ = 
+        {
+          ...q,
+          question: questionText,
+          correct_answer: correctAnswer,
+          incorrect_answers: incorrectAnswers
+        };
+
+        this.questions.push(translatedQ);
+        this.allAnswers.push(this.getAllAnswers(translatedQ));
       }
-    );
-  }
+    },
+    error => 
+    {
+      console.error('Error fetching trivia questions', error);
+    }
+  );
+}
 
   getAllAnswers(question: any): string[] 
   {

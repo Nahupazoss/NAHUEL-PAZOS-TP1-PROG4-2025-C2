@@ -19,4 +19,8 @@ export const gameRoutes : Routes =
         path : "buscaminas",
         loadComponent : () => import("./buscaminas/buscaminas").then((m) => m.Buscaminas)
     },
+    {
+        path : "quepais",
+        loadComponent : () => import("./quepais/quepais").then((m) => m.Quepais)
+    },
 ];

@@ -1,6 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { Chat } from '../chat/chat';
 import { Router, RouterOutlet } from '@angular/router';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-ahorcado',
@@ -20,6 +21,7 @@ export class Ahorcado
   gameOver: boolean = false;
   gameResult: string = '';
   currentImageIndex: number = 0; 
+  protected authService = inject(Auth);
 
   guess(letter: string): void 
   {
@@ -32,11 +34,22 @@ export class Ahorcado
         this.currentImageIndex++;
       }
     }
-    if (this.attemptsLeft === 0 || this.wordToGuess.every(letter => this.guessedLetters.includes(letter))) 
+    const gano = this.wordToGuess.every(letter => this.guessedLetters.includes(letter));
+  const perdio = this.attemptsLeft === 0;
+
+  if (perdio || gano) 
+  {
+    this.gameOver = true;
+    if (perdio) 
     {
-      this.gameOver = true;
-      this.gameResult = this.attemptsLeft === 0 ? '¡Perdiste! La palabra era: ' + this.wordToGuess.join('') : '¡Ganaste!';
+      this.gameResult = '¡Perdiste! La palabra era: ' + this.wordToGuess.join('');
+    } 
+    else 
+    {
+      this.gameResult = '¡Ganaste!';
+      const user = this.authService.usuarioActual.name; 
     }
+  }
   }
 
   getImageUrl(): string 
