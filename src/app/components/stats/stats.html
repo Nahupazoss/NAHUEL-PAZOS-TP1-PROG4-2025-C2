@@ -1,0 +1,15 @@
+<div class="background-stats">
+  <div class="stats-container">
+    <h2>📊 Estadísticas</h2>
+
+    @if (scores) {
+      <p>🪢 Ahorcado: {{ scores.score_ahorcado }}</p>
+      <p>❓ Preguntados: {{ scores.score_preguntados }}</p>
+      <p>🔢 Mayor o Menor: {{ scores.score_mayormenor }}</p>
+      <p>💣 Buscaminas: {{ scores.score_buscaminas }}</p>
+    } @else {
+      <p>Cargando estadísticas...</p>
+    }
+  </div>
+</div>
+<app-chat></app-chat>

@@ -31,7 +31,12 @@ export const routes: Routes =
         loadComponent : () => import('./components/comojugar/comojugar').then(m => m.Comojugar),
         canActivate : [estaLogueadoGuard],
     },
-   {
+    {
+        path: 'stats',
+        loadComponent: () =>
+        import('./components/stats/stats').then(m => m.Stats),
+    },
+    {
         path: 'games',
         loadChildren: () =>
         import('./components/games.routes').then(m => m.gameRoutes)

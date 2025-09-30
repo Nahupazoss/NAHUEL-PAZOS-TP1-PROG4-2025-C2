@@ -74,4 +74,30 @@ export class Auth
     this.supabase.auth.signOut();
   }
 
+  async obtenerScores() 
+  {
+    const { data: { user }, error } = await this.supabase.auth.getUser();
+
+    if (error) 
+    {
+      console.error("Error obteniendo usuario:", error.message);
+      return null;
+    }
+
+    if (user) 
+    {
+      return {
+        score_ahorcado: user.user_metadata?.['score_ahorcado'] ?? 0,
+        score_preguntados: user.user_metadata?.['score_preguntados'] ?? 0,
+        score_mayormenor: user.user_metadata?.['score_mayormenor'] ?? 0,
+        score_buscaminas: user.user_metadata?.['score_buscaminas'] ?? 0,
+      };
+    }
+
+    return null;
+  }
+
+  
+
+
 }
