@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { Preguntadossvc } from '../../services/preguntadossvc';
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
@@ -25,6 +25,7 @@ export class Preguntados
   allAnswers: string[][] = [];
   protected traductorsvc = inject(Traductor);
   private auth = inject(Auth);
+  private cd = inject(ChangeDetectorRef);
   
 
   constructor(private preguntadosService: Preguntadossvc ,) 
@@ -35,6 +36,7 @@ export class Preguntados
   ngOnInit(): void 
   {
     this.loadQuestions();
+    this.cd.detectChanges();
   }
 
  async loadQuestions(): Promise<void> 

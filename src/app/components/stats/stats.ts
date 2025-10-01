@@ -1,4 +1,4 @@
-import { Component, inject, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, inject, OnInit } from '@angular/core';
 import { Auth } from '../../services/auth';
 import { Chat } from "../chat/chat";
 
@@ -11,12 +11,13 @@ import { Chat } from "../chat/chat";
 export class Stats implements OnInit
 {
   private auth = inject(Auth);
-
+  private cd = inject(ChangeDetectorRef);
   scores: any = null;
 
   async ngOnInit() 
   {
     this.scores = await this.auth.obtenerScores();
+    this.cd.detectChanges();
   }
 
 

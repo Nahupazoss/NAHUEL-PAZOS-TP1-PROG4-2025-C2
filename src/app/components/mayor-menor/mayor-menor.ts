@@ -29,13 +29,14 @@ export class MayorMenor
 
   ngOnInit(): void 
   {
-    
+    this.cd.detectChanges();
   }
 
   iniciarJuego() 
   {
     this.gameStarted = true;  
-    this.startGame();        
+    this.startGame();  
+    this.cd.detectChanges();      
   }
 
 
@@ -49,7 +50,7 @@ export class MayorMenor
     {
       this.deckId = data.deck_id;
       this.drawCard();
-      
+      this.cd.detectChanges();
     });
 
   }
