@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { Chat } from "../chat/chat";
 import { Traductor } from '../../services/traductor';
+import { Auth } from '../../services/auth';
 
 
 @Component({
@@ -23,6 +24,7 @@ export class Preguntados
   gameStatus: 'playing' | 'won' | 'lost' = 'playing';
   allAnswers: string[][] = [];
   protected traductorsvc = inject(Traductor);
+  private auth = inject(Auth);
   
 
   constructor(private preguntadosService: Preguntadossvc ,) 
@@ -35,42 +37,43 @@ export class Preguntados
     this.loadQuestions();
   }
 
- async loadQuestions(): Promise<void> {
-  this.preguntadosService.getQuestions().subscribe(
-    async data => {
-      this.questions = [];
-      this.allAnswers = [];
+ async loadQuestions(): Promise<void> 
+ {
+    this.preguntadosService.getQuestions().subscribe(
+      async data => {
+        this.questions = [];
+        this.allAnswers = [];
 
-      for (const q of data.results) 
-      {
-        const questionText = await this.traductorsvc.traducir(q.question);
-
-        const correctAnswer = await this.traductorsvc.traducir(q.correct_answer);
-        const incorrectAnswers: string[] = [];
-
-        for (const inc of q.incorrect_answers) 
+        for (const q of data.results) 
         {
-          incorrectAnswers.push(await this.traductorsvc.traducir(inc));
+          const questionText = await this.traductorsvc.traducir(q.question);
+
+          const correctAnswer = await this.traductorsvc.traducir(q.correct_answer);
+          const incorrectAnswers: string[] = [];
+
+          for (const inc of q.incorrect_answers) 
+          {
+            incorrectAnswers.push(await this.traductorsvc.traducir(inc));
+          }
+
+          const translatedQ = 
+          {
+            ...q,
+            question: questionText,
+            correct_answer: correctAnswer,
+            incorrect_answers: incorrectAnswers
+          };
+
+          this.questions.push(translatedQ);
+          this.allAnswers.push(this.getAllAnswers(translatedQ));
         }
-
-        const translatedQ = 
-        {
-          ...q,
-          question: questionText,
-          correct_answer: correctAnswer,
-          incorrect_answers: incorrectAnswers
-        };
-
-        this.questions.push(translatedQ);
-        this.allAnswers.push(this.getAllAnswers(translatedQ));
+      },
+      error => 
+      {
+        console.error('Error fetching trivia questions', error);
       }
-    },
-    error => 
-    {
-      console.error('Error fetching trivia questions', error);
-    }
-  );
-}
+    );
+  }
 
   getAllAnswers(question: any): string[] 
   {
@@ -90,9 +93,10 @@ export class Preguntados
 
     if (answer === this.questions[this.currentQuestionIndex].correct_answer) {
       this.correctAnswers++;
-      if (this.correctAnswers >= 5) 
+      if (this.correctAnswers >= 1) 
       {
         this.gameStatus = 'won';
+        this.auth.actualizarScore("score_preguntados", 10);
       }
 
     } 

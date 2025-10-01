@@ -87,7 +87,7 @@ export class Auth
     if (user) 
     {
       return {
-        score_ahorcado: user.user_metadata?.['score_ahorcado'] ?? 0,
+        score_ahorcado: user.user_metadata?.['score_ahorcado'] ?? 20,
         score_preguntados: user.user_metadata?.['score_preguntados'] ?? 0,
         score_mayormenor: user.user_metadata?.['score_mayormenor'] ?? 0,
         score_buscaminas: user.user_metadata?.['score_buscaminas'] ?? 0,
@@ -96,6 +96,36 @@ export class Auth
 
     return null;
   }
+
+  async actualizarScore(juego: string, puntos: number) 
+  {
+    const { data: { user }, error } = await this.supabase.auth.getUser();
+
+    if (error || !user) 
+    {
+      console.error("Error obteniendo usuario:", error?.message);
+      return null;
+    }
+
+    const puntajeActual = user.user_metadata?.[juego] ?? 0;
+
+    const nuevoScore = puntajeActual + puntos;
+
+    const { error: updateError } = await this.supabase.auth.updateUser({
+      data: 
+      {
+        [juego]: nuevoScore
+      }
+    });
+
+    if (updateError) 
+    {
+      console.error("Error actualizando score:", updateError.message);
+      return null;
+    }
+
+    return nuevoScore;
+  } 
 
   
 

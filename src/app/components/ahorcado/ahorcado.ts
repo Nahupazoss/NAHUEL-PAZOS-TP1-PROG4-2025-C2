@@ -23,7 +23,7 @@ export class Ahorcado
   currentImageIndex: number = 0; 
   protected authService = inject(Auth);
 
-  guess(letter: string): void 
+  async guess(letter: string) 
   {
     if (!this.guessedLetters.includes(letter)) 
     {
@@ -35,21 +35,22 @@ export class Ahorcado
       }
     }
     const gano = this.wordToGuess.every(letter => this.guessedLetters.includes(letter));
-  const perdio = this.attemptsLeft === 0;
+    const perdio = this.attemptsLeft === 0;
 
-  if (perdio || gano) 
-  {
-    this.gameOver = true;
-    if (perdio) 
+    if (perdio || gano) 
     {
-      this.gameResult = '¡Perdiste! La palabra era: ' + this.wordToGuess.join('');
-    } 
-    else 
-    {
-      this.gameResult = '¡Ganaste!';
-      const user = this.authService.usuarioActual.name; 
+      this.gameOver = true;
+      if (perdio) 
+      {
+        this.gameResult = '¡Perdiste! La palabra era: ' + this.wordToGuess.join('');
+      } 
+      else 
+      {
+        this.gameResult = '¡Ganaste!';
+        const user = this.authService.usuarioActual.name; 
+        const nuevoScore = await this.authService.actualizarScore("score_ahorcado", 10);
+      }
     }
-  }
   }
 
   getImageUrl(): string 
@@ -57,12 +58,14 @@ export class Ahorcado
     return `../../../assets/ahorcado/${this.currentImageIndex}.jpg`; 
   }
 
-  getRandomWord(): string[] {
+  getRandomWord(): string[] 
+  {
     const randomIndex = Math.floor(Math.random() * this.words.length);
     return this.words[randomIndex].split('');
   }
 
-  generateNewWord(): void {
+  generateNewWord(): void 
+  {
     this.wordToGuess = this.getRandomWord();
     this.guessedLetters = [];
     this.attemptsLeft = this.maxAttempts;

@@ -1,8 +1,9 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Chat } from "../chat/chat";
+import { Auth } from '../../services/auth';
 
 
 enum CellStatus {
@@ -27,10 +28,12 @@ export class Buscaminas
   score: number = 0;
   gameOver: boolean = false;
   win: boolean = false;
+  private auth = inject(Auth);
 
-  CellStatus = CellStatus;  // Añadir esto para hacer accesible CellStatus en el template
+  CellStatus = CellStatus;  
 
-  constructor() {
+  constructor() 
+  {
     this.initGame();
   }
 
@@ -76,6 +79,8 @@ export class Buscaminas
       if (this.checkWin()) 
       {
         this.win = true;
+        this.auth.actualizarScore("score_buscaminas", 10)
+        
       }
     }
   }

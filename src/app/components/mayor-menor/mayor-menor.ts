@@ -5,6 +5,7 @@ import { Mayormenor } from '../../services/mayormenor';
 
 import { Chat } from '../chat/chat';
 import { RouterOutlet } from '@angular/router';
+import { Auth } from '../../services/auth';
 
 @Component({
   selector: 'app-mayor-menor',
@@ -14,6 +15,7 @@ import { RouterOutlet } from '@angular/router';
 })
 export class MayorMenor 
 {
+   private auth = inject(Auth);
   protected apiService = inject(Mayormenor);
   protected cd = inject(ChangeDetectorRef);
   deckId: string = "";
@@ -76,6 +78,7 @@ export class MayorMenor
         {
           this.result = true;
           this.resultMessage = '¡Felicidades! ¡Ganaste!';
+          this.auth.actualizarScore("score_mayormenor", 10);
         }
 
       } 
